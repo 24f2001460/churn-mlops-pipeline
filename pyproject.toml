@@ -1,0 +1,17 @@
+[project]
+name = "churn-mlops-pipeline"
+version = "1.0.0"
+description = "Customer churn model with experiment tracking, a quality gate, a prediction API and drift monitoring."
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 132
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning", "ignore::DeprecationWarning", "ignore::FutureWarning"]

@@ -1,0 +1,33 @@
+# Training settings. Change a value here and rerun `make train`;
+# MLflow records every run, so results can be compared side by side.
+
+data:
+  path: data/raw/telco_churn.csv
+  test_size: 0.2
+
+seed: 42
+cv_folds: 5
+
+models:
+  logreg:
+    C: 0.5
+  random_forest:
+    n_estimators: 300
+    max_depth: 10
+    min_samples_leaf: 5
+  hist_gb:
+    learning_rate: 0.05
+    max_iter: 300
+    max_leaf_nodes: 15
+    l2_regularization: 1.0
+
+# The model is not saved or registered if it scores below this on the test set.
+quality_gate:
+  min_roc_auc: 0.80
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: churn-prediction
+  registered_model: churn-classifier
+
+output_dir: models
